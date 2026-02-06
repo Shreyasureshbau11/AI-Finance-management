@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Goals Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+       /* ✅ Slide In Animation */
+@keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* ✅ Pulse Animation */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* ✅ Bounce Animation */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* ✅ Rotate Animation */
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ✅ Shake Animation */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+/* ✅ Global Background */
+.gradient-bg {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+}
+
+/* ✅ Card Styles */
+.goal-card {
+    animation: slideIn 0.5s ease-out;
+    transition: all 0.3s ease;
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.goal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.2);
+}
+
+/* ✅ Navigation Bar */
+nav {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+    transition: color 0.3s ease-in-out;
+}
+
+nav a:hover {
+    color: #b91c1c;
+}
+
+/* ✅ Button Styles */
+button {
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    animation: pulse 1s infinite;
+}
+
+.add-button {
+    background-color: #dc2626;
+    color: white;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.add-button:hover {
+    background-color: #b91c1c;
+}
+
+/* ✅ Input Fields */
+.input-field {
+    transition: all 0.3s ease;
+    border: 2px solid #dc2626;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.input-field:focus {
+    transform: translateY(-2px);
+    border-color: #b91c1c;
+    box-shadow: 0 0 5px rgba(220, 38, 38, 0.5);
+}
+
+/* ✅ Progress Bar */
+.progress-bar {
+    transition: width 0.6s ease-in-out;
+    height: 10px;
+    background: #dc2626;
+    border-radius: 5px;
+}
+
+/* ✅ Tooltip Effect */
+.tooltip {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.tooltip .tooltip-text {
+    visibility: hidden;
+    width: 140px;
+    background-color: #dc2626;
+    color: #fff;
+    text-align: center;
+    padding: 5px;
+    border-radius: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* ✅ Floating Button */
+.floating-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #dc2626;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+    transition: all 0.3s ease-in-out;
+}
+
+.floating-button:hover {
+    background-color: #b91c1c;
+    transform: scale(1.1);
+}
+
+/* ✅ Notification Badge */
+.badge {
+    background-color: #dc2626;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ✅ Loading Spinner */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(220, 38, 38, 0.3);
+    border-top: 4px solid #dc2626;
+    border-radius: 50%;
+    animation: rotate 1s linear infinite;
+}
+
+/* ✅ Shake Effect for Error Messages */
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* ✅ Responsive Design */
+@media (max-width: 768px) {
+    .goal-card {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .add-button {
+        width: 100%;
+    }
+}
+
+
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+
+    <!-- ✅ Navigation Bar -->
+    <nav class="bg-white shadow-md py-4 px-6 flex justify-between items-center">
+        <div class="container mx-auto flex justify-between">
+            <a class="text-xl font-bold text-red-600" href="/index">🏠 Home</a>
+            <a class="text-xl font-bold text-red-600" href="/predict">📊 Predict</a>
+            <a class="text-xl font-bold text-red-600" href="/transactions">🎯 Transactions</a>
+            <a href="/logout" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">🚪 Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-red-600 mb-3">Financial Goals Dashboard</h1>
+            <p class="text-gray-600">Track Your Progress, Achieve Your Dreams</p>
+        </div>
+
+        <!-- Add Goal Form -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8 border-2 border-red-100">
+            <h2 class="text-2xl font-semibold text-red-600 mb-4">Add New Goal</h2>
+            <div class="flex flex-wrap gap-4">
+                <input 
+                    type="text" id="goalName" 
+                    class="p-3 rounded-lg border-2 border-red-200 focus:border-red-500 focus:outline-none"
+                    placeholder="Goal Name">
+                <input 
+                    type="number" id="targetAmount" 
+                    class="p-3 rounded-lg border-2 border-red-200 focus:border-red-500 focus:outline-none"
+                    placeholder="Target Amount">
+                <button onclick="addGoal()" 
+                    class="bg-red-600 text-white px-8 py-3 rounded-lg hover:bg-red-700">
+                    Add Goal
+                </button>
+            </div>
+        </div>
+
+        <!-- Goals Container -->
+        <div id="goalsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-12 hidden">
+            <div class="bg-red-50 rounded-lg p-8 inline-block">
+                <p class="text-red-600 text-lg">No goals yet. Start by adding your first financial goal!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchGoals() {
+            const response = await fetch("/get_goals");
+            const goals = await response.json();
+            updateGoalsUI(goals);
+        }
+
+        async function addGoal() {
+            const name = document.getElementById("goalName").value.trim();
+            const target = parseFloat(document.getElementById("targetAmount").value);
+
+            if (!name || isNaN(target) || target <= 0) {
+                alert("Please enter a valid goal name and target amount.");
+                return;
+            }
+
+            const response = await fetch("/add_goal", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, target })
+            });
+
+            if (response.ok) {
+                fetchGoals();  // Reload goals from the database
+                document.getElementById("goalName").value = "";
+                document.getElementById("targetAmount").value = "";
+            } else {
+                alert("Failed to add goal.");
+            }
+        }
+
+        async function updateGoal(name) {
+            const amount = parseFloat(prompt("Enter amount to add:"));
+            if (isNaN(amount) || amount <= 0) return;
+
+            const response = await fetch("/update_goal", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, amount })
+            });
+
+            if (response.ok) {
+                fetchGoals();  // Reload updated goals
+            } else {
+                alert("Failed to update goal progress.");
+            }
+        }
+
+        function updateGoalsUI(goals) {
+            const container = document.getElementById("goalsContainer");
+            const emptyState = document.getElementById("emptyState");
+
+            if (goals.length === 0) {
+                container.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            container.innerHTML = goals.map(goal => {
+                const progressPercent = Math.min((goal.achieved / goal.target) * 100, 100);
+
+                return `
+                    <div class="goal-card bg-white rounded-xl shadow-lg p-6 border-2 border-red-100">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-semibold text-red-600">${goal.name}</h3>
+                            <span class="bg-red-50 text-red-600 px-3 py-1 rounded-full text-sm">
+                                ${progressPercent.toFixed(1)}%
+                            </span>
+                        </div>
+
+                        <div class="w-full h-3 bg-red-100 rounded-full mb-6">
+                            <div class="progress-bar h-full bg-red-600 rounded-full" 
+                                 style="width: ${progressPercent}%">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-red-50 p-3 rounded-lg">
+                                <div class="text-red-600 text-sm mb-1">Target</div>
+                                <div class="font-semibold">₹${goal.target}</div>
+                            </div>
+                            <div class="bg-red-50 p-3 rounded-lg">
+                                <div class="text-red-600 text-sm mb-1">Achieved</div>
+                                <div class="font-semibold">₹${goal.achieved}</div>
+                            </div>
+                        </div>
+
+                        <button onclick="updateGoal('${goal.name}')" 
+                            class="w-full bg-white border-2 border-red-600 text-red-600 px-4 py-2 rounded-lg hover:bg-red-50">
+                            Update Progress
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load goals when the page loads
+        fetchGoals();
+    </script>
+
+</body>
+</html>

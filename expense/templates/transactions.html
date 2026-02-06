@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Modern CSS Reset and Variables */
+/* Modern CSS Reset and Variables */
+/* Modern CSS Reset and Variables */
+:root {
+    --primary-red: #dc3545;
+    --secondary-red: #c82333;
+    --white: #ffffff;
+    --light-gray: #f8f9fa;
+    --lighter-gray: #e9ecef;
+    --medium-gray: #6c757d;
+    --dark-gray: #343a40;
+    --text-dark: #2d3436;
+    --card-shadow: 0 4px 12px rgba(220, 53, 69, 0.15);
+    --transition: all 0.3s ease;
+    --border-radius: 8px;
+}
+
+/* Base Styles */
+body {
+    background-color: var(--light-gray);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100%;
+    background-color: var(--primary-red);
+    color: var(--white);
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    z-index: 1000;
+    transition: var(--transition);
+    overflow-y: auto;
+}
+
+.sidebar h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    color: var(--white);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: calc(100vh - 150px);
+    overflow-y: auto;
+}
+
+.sidebar ul::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar ul::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+}
+
+.sidebar ul::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius);
+}
+
+.sidebar ul li {
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    background-color: rgba(255, 255, 255, 0.1);
+    font-weight: 500;
+    text-align: center;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+    background-color: var(--white);
+    color: var(--primary-red);
+    transform: translateX(5px);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 280px;
+    padding: 2rem;
+    transition: var(--transition);
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    margin-bottom: 1.5rem;
+    background-color: var(--white);
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.2);
+}
+
+.budget-card {
+    border-left: 4px solid var(--primary-red);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-title {
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.card-text {
+    color: var(--primary-red);
+    font-weight: 700;
+    font-size: 2rem;
+    margin: 0;
+}
+
+/* Button Styles */
+.btn-action {
+    background-color: var(--primary-red);
+    color: var(--white);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+}
+
+.btn-action:hover {
+    background-color: var(--secondary-red);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.2);
+}
+
+/* Progress Bar */
+.progress {
+    height: 1.5rem;
+    background-color: var(--light-gray);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.progress-bar {
+    background-color: var(--primary-red);
+    transition: width 0.6s ease;
+}
+
+/* Table Styles */
+.table-responsive {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    background-color: var(--primary-red);
+    color: var(--white);
+    font-weight: 600;
+    padding: 1rem;
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--lighter-gray);
+    color: var(--text-dark);
+}
+
+.table tbody tr {
+    transition: var(--transition);
+}
+
+.table tbody tr:hover {
+    background-color: var(--light-gray);
+}
+
+/* Modal Styles */
+.modal-content {
+    border-radius: var(--border-radius);
+    border: none;
+    box-shadow: var(--card-shadow);
+}
+
+.modal-header {
+    background-color: var(--primary-red);
+    color: var(--white);
+    border-bottom: none;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    padding: 1.5rem;
+}
+
+.modal-title {
+    font-weight: 600;
+    margin: 0;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--lighter-gray);
+    padding: 1rem 1.5rem;
+}
+
+/* Form Styles */
+.form-control {
+    border: 2px solid var(--lighter-gray);
+    border-radius: var(--border-radius);
+    padding: 0.75rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: var(--border-radius);
+    border: none;
+    box-shadow: var(--card-shadow);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1rem;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        max-height: none;
+        gap: 0.5rem;
+    }
+
+    .sidebar ul li {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .sidebar ul li:hover,
+    .sidebar ul li.active {
+        transform: translateY(-2px);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-text {
+        font-size: 1.5rem;
+    }
+
+    .btn-action {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .table th,
+    .table td {
+        padding: 0.75rem;
+    }
+}
+
+/* Utility Classes */
+.text-red {
+    color: var(--primary-red) !important;
+}
+
+.bg-red {
+    background-color: var(--primary-red) !important;
+}
+
+.border-red {
+    border-color: var(--primary-red) !important;
+}
+    </style>
+</head>
+<body class="bg-light">
+    <!-- ✅ Add a Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4">
+    <div class="container-fluid">
+        
+
+        <div class="ms-auto">
+            <a class="navbar-brand fw-bold text-danger" href="/index">🏠 Home</a>
+            <a class="navbar-brand fw-bold text-danger" href="/predict">📊 Predict</a> <!-- New Predict Link -->
+            <a class="navbar-brand fw-bold text-danger" href="/goals">🎯 Goals</a>
+            <button class="btn btn-danger" onclick="downloadPDF()">📥 Download Report</button>
+            <a href="/logout" class="btn btn-danger px-4">🚪 Logout</a>
+            
+            
+        </div>
+    </div>
+</nav>
+
+    <div class="sidebar">
+        <h4>Monthly Overview</h4>
+        <ul id="monthList"></ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Summary Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card budget-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Income</h5>
+                        <h2 class="card-text" id="currentIncome">₹0</h2>  <!-- ✅ Show income -->
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card budget-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Budget</h5>
+                        <h2 class="card-text" id="currentBudget">₹0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card budget-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Total Expenses</h5>
+                        <h2 class="card-text" id="totalExpenses">₹0</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card budget-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Remaining Budget</h5>
+                        <h2 class="card-text" id="remainingBudget">₹0</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Warning Alert -->
+        <div id="warningAlert" class="alert alert-warning d-none"></div>
+
+        <!-- Budget Progress -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="card-title mb-0">Budget Utilization</h5>
+                    <div class="action-buttons">
+                        <button class="btn btn-action me-2" data-bs-toggle="modal" data-bs-target="#incomeModal">
+                            Set Income
+                        </button>
+                        <button class="btn btn-action me-2" data-bs-toggle="modal" data-bs-target="#budgetModal">
+                            Set Budget
+                        </button>
+                        <button class="btn btn-action" data-bs-toggle="modal" data-bs-target="#expenseModal">
+                            Add Expense
+                        </button>
+                    </div>
+                </div>
+                <div class="progress">
+                    <div id="budgetProgress" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expense History -->
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Expense History</h5>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseHistory"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <!-- Budget Modal -->
+    <div class="modal fade" id="budgetModal" tabindex="-1" aria-labelledby="budgetModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="budgetModalLabel">Set Budget</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="budgetForm">
+                        <div class="mb-3">
+                            <label for="budgetAmount" class="form-label">Budget Amount</label>
+                            <input type="number" class="form-control" id="budgetAmount" name="amount" required min="0" step="0.01">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" onclick="deleteBudget()">🗑 Delete Budget</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" onclick="setBudget()">💾 Save Budget</button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+     <!-- Income Modal -->
+     <div class="modal fade" id="incomeModal" tabindex="-1" aria-labelledby="incomeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="incomeModalLabel">Set Income</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="incomeForm">
+                        <div class="mb-3">
+                            <label for="incomeAmount" class="form-label">Income Amount</label>
+                            <input type="number" class="form-control" id="incomeAmount" name="income" required min="0" step="0.01">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-action" onclick="deleteIncome()">Delete </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>  
+                    <button type="button" class="btn btn-action" onclick="setIncome()">Save Income</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Expense Modal -->
+    <div class="modal fade" id="expenseModal" tabindex="-1" aria-labelledby="expenseModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="expenseModalLabel">Add Expense</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="expenseForm">
+                        <div class="mb-3">
+                            <label for="expenseAmount" class="form-label">Amount</label>
+                            <input type="number" class="form-control" id="expenseAmount" name="amount" required min="0" step="0.01">
+                        </div>
+                        <div class="mb-3">
+                            <label for="expenseDescription" class="form-label">Description</label>
+                            <input type="text" class="form-control" id="expenseDescription" name="description" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-action" onclick="addExpense()">Add Expense</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+     document.addEventListener('DOMContentLoaded', async () => {
+    await initializeApp();
+});
+
+// App Initialization
+async function initializeApp() {
+    await loadMonthlyExpenses();
+    // Get the actual current month and year
+    const currentDate = new Date();
+    const currentMonth = currentDate.toLocaleString('default', { month: 'long' });
+    const currentYear = currentDate.getFullYear();
+    
+    // Store current month and year in data attributes
+    document.body.dataset.currentMonth = currentMonth;
+    document.body.dataset.currentYear = currentYear;
+    
+    await updateMonthlyData(currentMonth, currentYear);
+    setupEventListeners();
+}
+
+// Event Listeners Setup
+function setupEventListeners() {
+    // Modal form submissions
+    document.getElementById('budgetForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        setBudget();
+    });
+    
+    document.getElementById('expenseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        addExpense();
+    });
+
+    // Clear form data when modals are closed
+    ['budgetModal', 'expenseModal'].forEach(modalId => {
+        const modal = document.getElementById(modalId);
+        modal.addEventListener('hidden.bs.modal', () => {
+            document.getElementById(modalId.replace('Modal', 'Form')).reset();
+        });
+    });
+}
+
+// Load Monthly Expenses for Sidebar
+async function loadMonthlyExpenses() {
+    try {
+        const response = await fetch('/get_chart_data');
+        const data = await response.json();
+        
+        const monthList = document.getElementById('monthList');
+        monthList.innerHTML = '';
+
+        // Get current date
+        const currentDate = new Date();
+        const currentMonth = currentDate.toLocaleString('default', { month: 'long' });
+        const currentYear = currentDate.getFullYear();
+
+        // Ordered list of months from January to December
+        const months = [
+            "January", "February", "March", "April", "May", "June", 
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        // Create list items for each month
+        months.forEach((month) => {
+            const listItem = document.createElement('li');
+            const expense = data.expenses.find(e => e.month === month && e.year === currentYear) || { amount: 0 };
+            
+            listItem.innerHTML = `
+                <span class="month-name">${month} ${currentYear}</span>
+                
+            `;
+            listItem.dataset.month = month;
+            listItem.dataset.year = currentYear;
+            listItem.onclick = () => selectMonth(month, currentYear);
+
+            // Auto-select the current month
+           // Keep the previously selected month active
+           if (month === currentMonth) {
+                listItem.style.backgroundColor = "white";
+                listItem.style.color = "black";  // Ensure text is visible
+                listItem.style.fontWeight = "bold";
+                listItem.style.borderRadius = "8px";
+                listItem.style.boxShadow = "0 2px 10px rgba(0, 0, 0, 0.2)";
+            }
+
+            monthList.appendChild(listItem);
+        });
+
+        // Ensure current month data loads on page load
+        await updateMonthlyData(currentMonth, currentYear);
+
+    } catch (error) {
+        showAlert('Error loading monthly expenses', 'danger');
+        console.error('Error:', error);
+    }
+}
+function downloadPDF() {
+    window.location.href = "/download_db_pdf"; // Redirect to Flask route
+}
+// Month Selection
+function selectMonth(month, year) {
+    // Update active state in sidebar
+    document.querySelectorAll('#monthList li').forEach(li => {
+        li.classList.remove('active');
+    });
+    document.querySelector(`li[data-month="${month}"][data-year="${year}"]`).classList.add('active');
+    
+    // Store selected month and year
+    document.body.dataset.currentMonth = month;
+    document.body.dataset.currentYear = year;
+    
+    // Update data for selected month
+    updateMonthlyData(month, year);
+}
+
+// Update Monthly Data
+async function updateMonthlyData(month, year) {
+    try {
+        const response = await fetch(`/get_monthly_budget/${month}/${year}`);
+        const data = await response.json();
+        
+        // Update summary cards
+        updateSummaryCards(data);
+        
+        // Update progress bar
+        updateProgressBar(data.budget, data.total_expenses);
+        
+        // Update warning message
+        updateWarningMessage(data);
+        
+        // Get and update expense history
+        await updateExpenseHistory(month, year);
+    } catch (error) {
+        showAlert('Error updating monthly data', 'danger');
+        console.error('Error:', error);
+    }
+}
+
+// Update Summary Cards
+function updateSummaryCards(data) {
+    document.getElementById('currentIncome').textContent = formatCurrency(data.income || 0);
+    document.getElementById('currentBudget').textContent = formatCurrency(data.budget || 0);
+    document.getElementById('totalExpenses').textContent = formatCurrency(data.total_expenses || 0);
+    document.getElementById('remainingBudget').textContent = formatCurrency(data.remaining || 0);
+}
+
+// Update Progress Bar
+function updateProgressBar(budget, expenses) {
+    const progressBar = document.getElementById('budgetProgress');
+    const percentage = budget > 0 ? (expenses / budget) * 100 : 0;
+    
+    progressBar.style.width = `${Math.min(percentage, 100)}%`;
+    progressBar.classList.remove('bg-success', 'bg-warning', 'bg-danger');
+    
+    if (percentage >= 90) {
+        progressBar.classList.add('bg-danger');
+    } else if (percentage >= 75) {
+        progressBar.classList.add('bg-warning');
+    } else {
+        progressBar.classList.add('bg-success');
+    }
+}
+
+// Update Warning Message
+function updateWarningMessage(data) {
+    const warningAlert = document.getElementById('warningAlert');
+    if (data.warning_message) {
+        warningAlert.textContent = data.warning_message;
+        warningAlert.classList.remove('d-none');
+    } else {
+        warningAlert.classList.add('d-none');
+    }
+}
+
+// Update Expense History
+async function updateExpenseHistory(month, year) {
+    try {
+        const response = await fetch(`/get_expense_history/${month}/${year}`);
+        const data = await response.json();
+        
+        const tbody = document.getElementById('expenseHistory');
+        tbody.innerHTML = '';
+
+        data.entries.forEach(entry => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${formatDate(entry.date_added)}</td>
+                <td>${entry.description || '-'}</td>
+                <td class="text-end">${formatCurrency(entry.amount)}</td>
+                <td class="text-center">
+                    <button class="btn btn-action btn-sm" onclick="deleteExpense(${entry.id})">
+                        Delete
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    } catch (error) {
+        showAlert('Error updating expense history', 'danger');
+        console.error('Error:', error);
+    }
+}
+async function setIncome() {
+    const incomeAmount = document.getElementById('incomeAmount').value;
+    const month = document.body.dataset.currentMonth;
+    const year = parseInt(document.body.dataset.currentYear);
+    
+    try {
+        const response = await fetch('/set_income', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                month: month,
+                year: year,
+                income: parseFloat(incomeAmount)
+            })
+        });
+
+        if (response.ok) {
+            bootstrap.Modal.getInstance(document.getElementById('incomeModal')).hide();
+            document.getElementById('incomeForm').reset();
+            await updateMonthlyData(month, year);
+            showAlert('Income updated successfully', 'success');
+        } else {
+            const error = await response.json();
+            showAlert(`Error: ${error.message}`, 'danger');
+        }
+    } catch (error) {
+        showAlert('Error updating income', 'danger');
+        console.error('Error:', error);
+    }
+}
+async function deleteIncome() {
+    const month = document.body.dataset.currentMonth;
+    const year = parseInt(document.body.dataset.currentYear);
+    
+    if (!confirm(`Are you sure you want to delete the income for ${month} ${year}?`)) return;
+
+    try {
+        const response = await fetch(`/delete_income/${month}/${year}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            bootstrap.Modal.getInstance(document.getElementById('incomeModal')).hide();
+            await updateMonthlyData(month, year);
+            showAlert('Income deleted successfully', 'success');
+        } else {
+            const error = await response.json();
+            showAlert(`Error: ${error.message}`, 'danger');
+        }
+    } catch (error) {
+        showAlert('Error deleting income', 'danger');
+        console.error('Error:', error);
+    }
+}
+
+
+// Get Current Month and Year
+function getCurrentMonthAndYear() {
+    const activeMonth = document.querySelector('#monthList li.active');
+    if (activeMonth) {
+        return {
+            month: activeMonth.dataset.month,
+            year: parseInt(activeMonth.dataset.year)
+        };
+    }
+    return {
+        month: document.body.dataset.currentMonth,
+        year: parseInt(document.body.dataset.currentYear)
+    };
+}
+
+// Set Budget
+async function setBudget() {
+    const form = document.getElementById('budgetForm');
+    const formData = new FormData(form);
+    const { month, year } = getCurrentMonthAndYear();
+    
+    try {
+        const response = await fetch('/set_budget', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                month: month,
+                year: year,
+                amount: parseFloat(formData.get('amount'))
+            })
+        });
+        
+        if (response.ok) {
+            bootstrap.Modal.getInstance(document.getElementById('budgetModal')).hide();
+            await updateMonthlyData(month, year);
+            showAlert('Budget set successfully', 'success');
+        } else {
+            const error = await response.json();
+            showAlert(`Error: ${error.message}`, 'danger');
+        }
+    } catch (error) {
+        showAlert('Error setting budget', 'danger');
+        console.error('Error:', error);
+    }
+}
+
+// Delete Budget
+async function deleteBudget() {
+    const { month, year } = getCurrentMonthAndYear();
+    if (!confirm(`Are you sure you want to delete the budget for ${month} ${year}?`)) return;
+
+    try {
+        const response = await fetch(`/delete_budget/${month}/${year}`, {
+            method: 'DELETE'
+        });
+        
+        if (response.ok) {
+            bootstrap.Modal.getInstance(document.getElementById('budgetModal')).hide();
+            await updateMonthlyData(month, year);
+            showAlert('Budget deleted successfully', 'success');
+        } else {
+            const error = await response.json();
+            showAlert(`Error: ${error.message}`, 'danger');
+        }
+    } catch (error) {
+        showAlert('Error deleting budget', 'danger');
+        console.error('Error:', error);
+    }
+}
+
+async function addExpense() {
+    const form = document.getElementById('expenseForm');
+    const formData = new FormData(form);
+    
+    // Get the selected month and year from dataset
+    const month = document.body.dataset.currentMonth;
+    const year = document.body.dataset.currentYear;
+
+    try {
+        const response = await fetch('/add_expense', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                month: month,
+                year: year,
+                amount: parseFloat(formData.get('amount')),
+                description: formData.get('description')
+            })
+        });
+
+        if (response.ok) {
+            // Close modal
+            bootstrap.Modal.getInstance(document.getElementById('expenseModal')).hide();
+            form.reset(); // Clear form
+            
+            // ✅ Instead of reloading everything, only update the selected month
+            await updateMonthlyData(month, year);
+
+            showAlert(`Expense added for ${month} ${year}`, 'success');
+        } else {
+            const error = await response.json();
+            showAlert(`Error: ${error.message}`, 'danger');
+        }
+    } catch (error) {
+        showAlert('Error adding expense', 'danger');
+        console.error('Error:', error);
+    }
+}
+
+
+async function deleteExpense(expenseId) {
+    if (!confirm('Are you sure you want to delete this expense?')) return;
+    
+    // Get the selected month and year from dataset
+    const month = document.body.dataset.currentMonth;
+    const year = document.body.dataset.currentYear;
+
+    try {
+        const response = await fetch(`/delete_expense/${expenseId}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            // ✅ Instead of reloading everything, only update the selected month
+            await updateMonthlyData(month, year);
+
+            showAlert(`Expense deleted for ${month} ${year}`, 'success');
+        } else {
+            const error = await response.json();
+            showAlert(`Error: ${error.message}`, 'danger');
+        }
+    } catch (error) {
+        showAlert('Error deleting expense', 'danger');
+        console.error('Error:', error);
+    }
+}
+
+// Utility Functions
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(amount);
+}
+
+function formatDate(dateString) {
+    return new Date(dateString).toLocaleDateString('en-IN', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+function showAlert(message, type = 'info') {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+    alertDiv.style.zIndex = '1050';
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    `;
+    
+    document.body.appendChild(alertDiv);
+    
+    // Auto-dismiss after 3 seconds
+    setTimeout(() => {
+        alertDiv.remove();
+    }, 3000);
+}
+
+    </script>
+</body>
+</html>

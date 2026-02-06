@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        :root {
+            --primary-red: #dc2626;
+            --light-red: #ef4444;
+            --dark-red: #991b1b;
+            --white: #ffffff;
+            --gray-50: #e5e8ec;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-700: #374151;
+            --shadow-sm: 0 1px 2px rgba(233, 229, 229, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 0.75rem;
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-700);
+        }
+
+        .container {
+            max-width: 1200px;
+            padding: 2rem 1.5rem;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-red), var(--light-red));
+            border-radius: 2px;
+        }
+
+        .nav {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 0.75rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+
+        .nav-pills .nav-link {
+            color: var(--gray-700);
+            border-radius: var(--border-radius);
+            padding: 0.75rem 1.5rem;
+            transition: all var(--transition-speed);
+            font-weight: 500;
+            text-transform: capitalize;
+            margin: 0 0.25rem;
+        }
+
+        .nav-pills .nav-link:hover {
+            color: var(--primary-red);
+            background-color: rgba(220, 38, 38, 0.1);
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-red);
+            color: var(--white);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card {
+            background: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .card-title {
+            color: var(--dark-red);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-container {
+    position: relative;
+    width: 100%; /* Set width to full container */
+    height: 600px; /* Increase height */
+    background: linear-gradient(to bottom right, rgba(220, 38, 38, 0.05), rgba(220, 38, 38, 0.02));
+    border-radius: var(--border-radius);
+}
+
+
+        
+
+        canvas {
+            max-height: 400px;
+            width: 100% !important;
+        }
+
+        .alert {
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            animation: slideIn 0.3s ease-out;
+            z-index: 1000;
+        }
+
+        .alert-info {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--primary-red);
+        }
+
+        .alert-danger {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--dark-red);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-pills .nav-link {
+                padding: 0.5rem 1rem;
+            }
+            
+            .card-body {
+                padding: 1.5rem;
+            }
+            
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+      
+            
+            .nav-pills .nav-link:hover {
+                background-color: rgba(220, 38, 38, 0.2);
+            }
+            
+            .card {
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            }
+        
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+
+        <h1>Expense Dashboard</h1>
+
+        <nav class="mb-4">
+            <ul class="nav nav-pills justify-content-center">
+                
+                <li class="nav-item"><a class="nav-link" href="/transactions">Transactions</a></li>
+                <li class="nav-item"><a class="nav-link" href="/predict">Predict</a></li>
+                <li class="nav-item"><a class="nav-link" href="/goals">goals</a></li>
+                <li class="nav-item"><a class="nav-link" href="/logout">logout</a></li>
+            </ul>
+        </nav>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Expenses vs Budget Overview</h5>
+                        <div class="chart-container">
+                            <canvas id="yearlyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+        let yearlyChart = null;
+    
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadChartData();
+        });
+        async function loadChartData() {
+    try {
+        const response = await fetch('/get_chart_data');
+        const data = await response.json();
+
+        // Define the fixed order of months
+        const fixedMonths = ["January", "February", "March", "April", "May", "June", 
+                             "July", "August", "September", "October", "November", "December"];
+
+        // Create empty arrays initialized to 0 for budgets, expenses, and income
+        const budgets = new Array(12).fill(0);
+        const expenses = new Array(12).fill(0);
+        const income = new Array(12).fill(0);
+
+        // Ensure backend response is mapped correctly
+        if (data.months && data.budgets && data.expenses && data.income) {
+            data.months.forEach((month, index) => {
+                const correctIndex = fixedMonths.indexOf(month);
+                if (correctIndex !== -1) {
+                    budgets[correctIndex] = data.budgets[index] || 0;
+                    expenses[correctIndex] = data.expenses[index] || 0;
+                    income[correctIndex] = data.income[index] || 0;
+                }
+            });
+        }
+
+        updateYearlyChart(fixedMonths, budgets, expenses, income);
+    } catch (error) {
+        showAlert('Error loading chart data', 'danger');
+        console.error("Error fetching chart data:", error);
+    }
+}
+
+function updateYearlyChart(months, budgets, expenses, income) {
+    if (yearlyChart) {
+        yearlyChart.destroy();
+    }
+
+    const ctx = document.getElementById('yearlyChart').getContext('2d');
+    yearlyChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: months,  // Ensure labels are always Jan to Dec
+            datasets: [
+                {
+                    label: 'Income',
+                    data: income,
+                    backgroundColor: 'rgba(59, 130, 246, 0.2)',  // Light Blue
+                    borderColor: 'rgba(59, 130, 246, 1)',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.8
+                },
+                {
+                    label: 'Budget',
+                    data: budgets,
+                    backgroundColor: 'rgba(34, 197, 94, 0.2)',  // Green
+                    borderColor: 'rgba(34, 197, 94, 1)',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.8
+                },
+                {
+                    label: 'Expenses',
+                    data: expenses,
+                    backgroundColor: 'rgba(153, 27, 27, 0.2)',  // Red
+                    borderColor: 'rgba(153, 27, 27, 1)',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.8
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: {
+                duration: 1000,
+                easing: 'easeInOutQuart'
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(220, 38, 38, 0.1)',
+                        drawBorder: false
+                    },
+                    ticks: {
+                        callback: value => formatCurrency(value),
+                        font: {
+                            family: 'Inter'
+                        }
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        font: {
+                            family: 'Inter'
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            family: 'Inter',
+                            weight: '500'
+                        },
+                        usePointStyle: true,
+                        padding: 20
+                    }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    titleColor: '#374151',
+                    bodyColor: '#374151',
+                    borderColor: 'rgba(220, 38, 38, 0.1)',
+                    borderWidth: 1,
+                    padding: 12,
+                    cornerRadius: 8,
+                    callbacks: {
+                        label: context => {
+                            const label = context.dataset.label || '';
+                            return `${label}: ${formatCurrency(context.parsed.y)}`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR'
+    }).format(amount);
+}
+
+function showAlert(message, type = 'info') {
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+    document.body.appendChild(alertDiv);
+    
+    setTimeout(() => {
+        alertDiv.remove();
+    }, 3000);
+}
+
+    </script>
+    
+</body>
+</html>
